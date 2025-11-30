@@ -7,6 +7,10 @@ from generator import Generator
 
 
 def generate_request(q: Queue[Task], id_generator: Generator) -> None:
+    """
+    Generate a task and add it to the queue.
+    Simulate a time consuming task.
+    """
     task_id = id_generator.generate()
 
     def job():
@@ -19,6 +23,9 @@ def generate_request(q: Queue[Task], id_generator: Generator) -> None:
 
 
 def process_request(q: Queue[Task]) -> None:
+    """
+    Process the requests in the queue.
+    """
     while not q.empty():
         task = q.get()
         print(f"Task {task.id} will be executed")
